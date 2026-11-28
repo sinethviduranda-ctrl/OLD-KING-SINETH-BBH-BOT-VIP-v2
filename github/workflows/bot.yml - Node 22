@@ -1,0 +1,17 @@
+name: OLD KING SINETH BBH BOT V2
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - env:
+          PHONE_NUMBER: ${{ secrets.PHONE_NUMBER }}
+        run: node index.js
